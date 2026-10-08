@@ -44,6 +44,8 @@ class OrderService {
       const orderId = newOrder._id;
       console.log("orderId:", orderId);
       await this.recordOrderItem(orderId, input);
+      console.log("newOrder:", newOrder);
+
       return newOrder;
     } catch (err) {
       console.log("Error, modul:createOrder:", err);
@@ -77,7 +79,7 @@ class OrderService {
     const result = await this.orderModel
       .aggregate([
         { $match: matches },
-        { $sort: { updateAt: -1 } },
+        { $sort: { updatedAt: -1 } },
         { $skip: (inquery.page - 1) * inquery.limit },
         { $limit: inquery.limit },
         {
