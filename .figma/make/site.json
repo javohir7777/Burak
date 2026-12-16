@@ -1,0 +1,10 @@
+{
+  "description": "Serves the selected app’s existing entry page and assets, giving users access to its live experience while preserving its current behavior.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
