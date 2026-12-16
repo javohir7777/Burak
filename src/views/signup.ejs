@@ -1,63 +1,73 @@
-<%- include('includes/header') %>
+<%- include('includes/header', { title: 'Create account', page: 'signup' }) %>
 
-<link rel="stylesheet" type="text/css" href="/css/signup.css" />
-
-<body>
-  <div class="signup-container">
+<main id="main-content" class="site-width main-space">
+  <div class="auth-layout">
+    <aside class="auth-story">
+      <span class="brand-mark"><%- include('includes/icon', { name: 'brand' }) %></span>
+      <p class="hero-kicker">BURAK / WORKSPACE</p>
+      <h2>Set the<br>table.</h2>
+      <p>Create your restaurant account to start organizing your menu in Burak.</p>
+    </aside>
     <form
-      onsubmit="return validateSignupForm();"
+      class="panel auth-form"
       action="/admin/signup"
       method="POST"
       enctype="multipart/form-data"
     >
-      <div class="signup-frame" style="width: 650px">
-        <div class="signup-top">
-          <span>Signup</span>
-          <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-          <p>
-            Already signed up?
-            <a href="/admin/login" style="color: #6440fb">Login</a>
-          </p>
-        </div>
+        <p class="eyebrow">GETTING STARTED</p>
+        <h1>Create an account.</h1>
+        <p>Enter your restaurant details below.</p>
 
-        <div class="sign-input-frame" style="justify-content: space-between">
+        <div class="form-grid">
           <div class="sign-up-frame">
-            <label>Restaurant *</label>
+            <label for="signup-username">Restaurant username</label>
             <input
               type="text"
               name="memberNick"
+              id="signup-username"
+              autocomplete="username"
+              required
               class="member-nick"
               placeholder="Username"
               value=""
             />
           </div>
           <div class="sign-up-frame">
-            <label>Phone *</label>
+            <label for="signup-phone">Phone</label>
             <input
-              type="text"
+              type="tel"
               name="memberPhone"
+              id="signup-phone"
+              autocomplete="tel"
+              required
               class="member-phone"
               placeholder="Phone"
               value=""
             />
           </div>
         </div>
-        <div class="sign-input-frame" style="justify-content: space-between">
+        <div class="form-grid">
           <div class="sign-up-frame">
-            <label>Password *</label>
+            <label for="signup-password">Password</label>
             <input
               type="password"
               name="memberPassword"
+              id="signup-password"
+              autocomplete="new-password"
+              required
               class="member-password"
               placeholder="Password"
               value=""
             />
           </div>
           <div class="sign-up-frame">
-            <label>Repeat password *</label>
+            <label for="signup-confirm">Repeat password</label>
             <input
               type="password"
               name="confirmPassword"
+              id="signup-confirm"
+              autocomplete="new-password"
+              required
               class="confirm-password"
               placeholder="Repeat password"
               value=""
@@ -65,49 +75,23 @@
           </div>
         </div>
 
-        <div class="signup-input-frame">
-          <div class="media-frame">
-            <img class="upload-img-frame" src="/img/default.jpeg" />
-            <div class="upload-container">
-              <span class="media-text">Product image</span>
-              <div
-                class="file-box bs3-primary preview-image"
-                style="margin-top: 25px; display: flex"
-              >
-                <input
-                  class="upload-name"
-                  value="Choose image"
-                  disabled="disabled"
-                />
-                <label for="input-file" class="file-input-label"
-                  >Upload Image</label
-                >
-                <input
-                  type="file"
-                  id="input-file"
-                  class="upload-hidden form-control-file member-image"
-                  name="memberImage"
-                />
-              </div>
-              <p class="thumbnail-desc">
-                Please upload restaurant image.<br />
-                Attention only:.jpg, .jpeg, or .png. <br />
-                formats allowed!
-              </p>
-            </div>
+        <div class="profile-upload">
+          <div class="thumbnail"><%- include('includes/icon', { name: 'brand' }) %><img id="restaurant-preview" alt="Restaurant image preview" hidden onerror="this.hidden=true"></div>
+          <div>
+            <label for="input-file">Restaurant image</label>
+            <input type="file" id="input-file" class="member-image" name="memberImage" accept="image/jpeg,image/png" aria-describedby="image-help" required>
+            <p class="field-help" id="image-help">JPG or PNG.</p>
           </div>
         </div>
 
-        <input name="memberType" value="RESTAURANT" hidden />
+        <input name="memberType" value="RESTAURANT" type="hidden" />
 
-        <button class="signup-btn btn" name="signup" type="submit">
-          Signup
+        <button class="button primary" name="signup" type="submit">
+          Create account <%- include('includes/icon', { name: 'arrow' }) %>
         </button>
-      </div>
+        <p>Already have an account? <a href="/admin/login">Log in</a></p>
     </form>
   </div>
-
-  <script type="text/javascript" src="/js/signup.js"></script>
-</body>
+</main>
 
 <%- include('includes/footer') %>

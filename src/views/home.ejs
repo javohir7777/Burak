@@ -1,41 +1,23 @@
-<%- include('includes/header') %>
+<%- include('includes/header', { title: 'Overview', page: 'home' }) %>
 
-<link rel="stylesheet" type="text/css" href="/css/home.css" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.js"></script>
-
-<body>
-  <div class="home-container">
-    <div class="navigation-menu">
-      <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin">Home</a>
-        </li>
-        <% if(!member) { %>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/signup">Signup</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/login">Login</a>
-        </li>
-        <% } else { %>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/product/all">Menu</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/user/all">Users</a>
-        </li>
-        <li
-          class="nav-item"
-          style="cursor: pointer"
-          onclick="return confirm('Do you want to logout?')"
-        >
-          <a class="nav-link" href="/admin/logout">Logout</a>
-        </li>
-        <% } %>
-      </ul>
+<main id="main-content" class="site-width main-space">
+  <div class="workspace-label"><span></span> THE RESTAURANT WORKSPACE</div>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="hero-kicker">THE BACK OF HOUSE, SIMPLIFIED</p>
+      <h1>Good food.<br><em>Better flow.</em></h1>
+      <p class="hero-description">Manage your menu, track what’s in stock, and look after your customers from one workspace.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="<%= member ? '/admin/product/all' : '/admin/login' %>"><%= member ? 'Open menu' : 'Log in to workspace' %> <%- include('includes/icon', { name: 'arrow' }) %></a>
+        <a class="button hero-secondary" href="<%= member ? '/admin/user/all' : '/admin/signup' %>"><%= member ? 'View users' : 'Create account' %></a>
+      </div>
     </div>
-
-    <div class="animation-frame">
+    <div class="hero-art">
+      <div class="plate-fallback" aria-hidden="true"><%- include('includes/icon', { name: 'brand' }) %></div>
+      <img class="hero-photo" src="/img/workspace-dinner.webp" alt="Rigatoni with tomato, basil and parmesan on a ceramic plate" onerror="this.hidden=true" fetchpriority="high">
+      <span class="photo-label">01 / FROM THE KITCHEN</span>
+    </div>
+    <div class="animation-frame" aria-hidden="true">
       <div class="animation-wrapper">
         <div class="sphere-animation">
           <svg class="sphere" viewBox="0 0 440 440" stroke="rgba(80,80,80,.35)">
@@ -119,9 +101,28 @@
         </div>
       </div>
     </div>
-  </div>
-
-  <script type="text/javascript" src="/js/home.js"></script>
-</body>
+  </section>
+  <section class="workspace-section" aria-labelledby="workspace-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">THE CONTROL ROOM</p><h2 id="workspace-title">Your workspace</h2></div>
+      <p>Quick access to the tools that keep service moving.</p>
+    </div>
+    <div class="card-grid">
+      <% const cards = [
+        ['menu', '01', 'Menu management', 'Add dishes, update availability, and keep your menu current.', member ? '/admin/product/all' : '/admin/login', member ? 'Open menu' : 'Log in to manage menu'],
+        ['users', '02', 'User management', 'See registered customers and manage their account status.', member ? '/admin/user/all' : '/admin/login', member ? 'Open users' : 'Log in to manage users'],
+        ['key', '03', member ? 'Workspace access' : 'Restaurant account', member ? 'Sign out when you’re finished managing your restaurant.' : 'Set up your restaurant profile to start using your workspace.', member ? '/admin/logout' : '/admin/signup', member ? 'Log out' : 'Create account']
+      ]; %>
+      <% cards.forEach(([icon, number, heading, text, href, action]) => { %>
+      <article class="workspace-card">
+        <div class="card-top"><span class="card-icon"><%- include('includes/icon', { name: icon }) %></span><span class="card-number">/ <%= number %></span></div>
+        <h3><%= heading %></h3>
+        <p><%= text %></p>
+        <a class="text-action" href="<%= href %>" <% if (href === '/admin/logout') { %>onclick="return confirm('Log out of your workspace?')"<% } %>><%= action %> <%- include('includes/icon', { name: 'arrow' }) %></a>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
 
 <%- include('includes/footer') %>

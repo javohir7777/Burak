@@ -1,45 +1,27 @@
-<%- include('includes/header') %>
+<%- include('includes/header', { title: 'Log in', page: 'login' }) %>
 
-<link rel="stylesheet" type="text/css" href="/css/login.css" />
-
-<body>
-  <form class="login-container" action="/admin/login" METHOD="POST">
-    <div class="login-frame">
-      <div class="login-top">
-        <span>Enter</span>
-        <div>Go back <a href="/admin" style="color: #6440fb">Home</a></div>
-        <p>
-          Not registered yet?
-          <a href="/admin/signup" style="color: #6440fb">Signup</a>
-        </p>
-      </div>
-      <div class="login-input-frame">
-        <div class="login-input-container">
-          <label>Restaurant *</label>
-          <input
-            type="text"
-            name="memberNick"
-            class="member-nick"
-            placeholder="Username"
-            value=""
-            required
-          />
-        </div>
-        <div class="login-input-container">
-          <label>Password *</label>
-          <input
-            type="password"
-            name="memberPassword"
-            class="member-password"
-            placeholder="Password"
-            value=""
-            required
-          />
-        </div>
-      </div>
-      <button class="login-btn btn" name="login" type="submit">Login</button>
-    </div>
-  </form>
-</body>
+<main id="main-content" class="site-width main-space">
+  <div class="auth-layout">
+    <aside class="auth-story">
+      <span class="brand-mark"><%- include('includes/icon', { name: 'brand' }) %></span>
+      <p class="hero-kicker">BURAK / WORKSPACE</p>
+      <h2>Back in<br>the kitchen.</h2>
+      <p>One place for your menu, stock, and customer accounts.</p>
+    </aside>
+    <form class="panel auth-form" action="/admin/login" method="POST">
+      <p class="eyebrow">RESTAURANT ACCESS</p>
+      <h1>Welcome back.</h1>
+      <p>Log in with your restaurant account.</p>
+      <label>Restaurant username
+        <input type="text" name="memberNick" autocomplete="username" required>
+      </label>
+      <label>Password
+        <input type="password" name="memberPassword" autocomplete="current-password" required>
+      </label>
+      <button class="button primary" name="login" type="submit">Log in <%- include('includes/icon', { name: 'arrow' }) %></button>
+      <p>New to Burak? <a href="/admin/signup">Create an account</a></p>
+    </form>
+  </div>
+</main>
 
 <%- include('includes/footer') %>
